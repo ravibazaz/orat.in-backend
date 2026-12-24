@@ -1,0 +1,26 @@
+/* Admin sidebar: active page highlight + collapsible menu (loaded after the template CSS). */
+
+/* Desktop: always show the collapse/expand button next to the logo
+   (the template only showed it while hovering the menu). */
+@media (min-width: 1200px) {
+    .layout-menu-fixed .layout-menu .app-brand .layout-menu-toggle {
+        display: block !important;
+    }
+}
+
+/* Collapse button: arrow points right when the menu is collapsed. */
+.layout-menu .layout-menu-toggle i {
+    transition: transform .3s ease;
+}
+.layout-menu-collapsed .layout-menu .layout-menu-toggle i {
+    transform: rotate(180deg);
+}
+
+/* Current page in a submenu: make it clearly visible. */
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link:not(.menu-toggle) {
+    font-weight: 600;
+}
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link:not(.menu-toggle)::before {
+    background-color: #696cff !important;
+    border: 3px solid #e7e7ff !important;
+}

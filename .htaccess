@@ -1,0 +1,70 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+    RewriteBase /
+
+    # The project root is the web root, so block the Laravel code/config folders
+    # (only public/ and index.php need to be reachable).
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+
+    # Note: optimized-image (WebP) rules live in public/.htaccess - Apache uses that file's
+    # rewrite rules (not these) for every URL under /public/.
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Never serve secrets, dumps, logs, backups or tooling files, in any folder
+# (.env*, *.sql, *.zip, *.log, composer.json/lock, info.php, Controller.php-16-12-25 backups, ...)
+<FilesMatch "(^\.|\.(sql|zip|gz|tar|rar|7z|log|lock|md|env|ini|sh|yml|yaml)$|\.bak|\.php-[0-9]|^(composer|package)(-lock)?\.json$|^(artisan|phpunit\.xml|vite\.config\.js|server\.php|server-local\.php)$|^(php)?info\.php$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Compress API/HTML responses (home_products: ~950 KB -> ~55 KB on the wire).
+# Apache serves .js as text/javascript, so that type must be listed too.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/json application/javascript text/javascript application/x-javascript text/html text/css text/plain text/xml image/svg+xml
+</IfModule>
+
+# Let browsers cache images and fonts (upload names are unique/timestamped). Vary: Accept because
+# the same image URL is answered with WebP or the original depending on the browser.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$">
+        Header set Cache-Control "public, max-age=2592000"
+        Header merge Vary Accept
+    </FilesMatch>
+</IfModule>
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

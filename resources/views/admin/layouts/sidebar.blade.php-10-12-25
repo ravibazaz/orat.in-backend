@@ -1,0 +1,529 @@
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    <div class="app-brand demo ">
+        <a href="{{ URL::to('admin/dashboard') }}" class="app-brand-link">
+            <span class="app-brand-logo demo">
+                <img src="{{ asset('assets/admin/img/logo_1.png') }}" width="50" alt="">
+            </span>
+        </a>
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+        </a>
+    </div>
+    <?php
+    
+    $role = App\Models\admin\RoleManagements::where('user_id', Auth()->user()->id)->first();
+    
+    ?>
+    <div class="menu-inner-shadow"></div>
+    <ul class="menu-inner py-1">
+        @if ($role->dashboards == 1)
+            <li class="menu-item">
+                <a href="{{ URL::to('admin/dashboard') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                    <div class="text-truncate" data-i18n="Dashboards">Dashboards</div>
+                </a>
+            </li>
+        @endif
+        @if ($role->banner == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class='menu-icon bx bxs-copy-alt'></i>
+                    <div class="text-truncate" data-i18n="Banner">Banner</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/banner/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Banner List">Banner List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/banner/subbannerlist') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Banner List">Sub Banner List</div>
+                        </a>
+                    </li>
+
+                </ul>
+            </li>
+        @endif
+
+
+        @if ($role->master_details == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class='menu-icon bx bxs-copy-alt'></i>
+                    <div class="text-truncate" data-i18n="Category">Master Details</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/campaign') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Campaign List">Campaign List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/category') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Category List">Category List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/style') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Style List">Style List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/fabric') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Fabric List">Fabric List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/pattern') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Pattern List">Pattern List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/edit') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Edits List">Edits List</div>
+                        </a>
+                    </li>
+                    {{-- <li class="menu-item">
+                    <a href="{{ URL::to('admin/product/sub_category') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Sub Category Lists">Sub Category List</div>
+                    </a>
+                </li> --}}
+
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/designer') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Product List">Designer</div>
+                        </a>
+                    </li>
+                    {{-- <li class="menu-item">
+                    <a href="{{ URL::to('admin/product/type') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Product List">Product Type</div>
+                    </a>
+                </li> --}}
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/size') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Add Product">Size</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/color') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Add Product">Color</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/occution') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Add Product">Occasion</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/book_appointment_image') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Add Product">Book Appointment Image</div>
+                        </a>
+                    </li>
+                    {{-- <li class="menu-item">
+                    <a href="{{ URL::to('admin/product/suboccution') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Add Product">Sub occution</div>
+                    </a>
+                </li> --}}
+
+                </ul>
+            </li>
+        @endif
+        @if ($role->products == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+
+                    <i class="menu-icon tf-icons bx bx-cart-alt"></i>
+                    <div class="text-truncate" data-i18n="Products">Products</div>
+                </a>
+                <ul class="menu-sub">
+
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Product List">Product List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/add') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Add Product">Add Product</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/inventory') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Add Product">Product Inventory</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/page-banner') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Product Banner">Product Page Banner</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/product/best-seller-banner') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Best Seller Banner">Best Seller Banner</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
+        {{-- <li class="menu-item">
+            <a href="{{ URL::to('admin/product/product_price') }}" class="menu-link">
+                <i class='menu-icon bx bx-rupee'></i>
+                <div class="text-truncate" data-i18n="Price Management">Price Management</div>
+            </a>
+        </li> --}}
+        @if ($role->discount_on_cart == 1)
+            <li class="menu-item">
+                <a href="{{ URL::to('admin/setting/product_price_manage') }}" class="menu-link">
+                    <i class='menu-icon bx bx-rupee'></i>
+                    <div class="text-truncate" data-i18n="Price Management">Discount On Cart</div>
+                </a>
+            </li>
+        @endif
+        @if ($role->user_management == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-user"></i>
+                    <div class="text-truncate" data-i18n="User Management">User Management</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/customer/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="All Customers">All Customers</div>
+                        </a>
+                    </li>
+
+                </ul>
+            </li>
+        @endif
+        @if ($role->orders == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-food-menu"></i>
+                    <div class="text-truncate" data-i18n="Orders">Orders</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/order/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Order List">Order List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/order/customtailoreds') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Order List">Custom Tailored List</div>
+                        </a>
+                    </li>
+                    <!-- <li class="menu-item">
+                    <a href="{{ URL::to('admin/order/status') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Order Status">Order Status</div>
+                    </a>
+                </li> -->
+                </ul>
+            </li>
+        @endif
+
+
+
+        <!--  <li class="menu-item">
+            <a href="{{ URL::to('admin/payment/list') }}" class="menu-link">
+                <i class='menu-icon bx bx-stopwatch'></i>
+                <div class="text-truncate" data-i18n="Payment histories">Payment histories</div>
+            </a>
+        </li> -->
+
+        {{-- <li class="menu-item">
+            <a href="{{ URL::to('admin/gift/list') }}" class="menu-link">
+                <i class='menu-icon bx bx-gift'></i>
+                <div class="text-truncate" data-i18n="Gift Card">Gift Cards</div>
+            </a>
+        </li> --}}
+        @if ($role->gift_cards_managements == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-gift"></i>
+                    <div class="text-truncate" data-i18n="Gift Cards Manage">Gift Cards Manage</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/gift/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Order List">Gift Cards</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/gift/orderedList') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Ordered Gift Cards">Ordered Gift Cards</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
+
+        {{-- <li class="menu-item">
+            <a href="{{ URL::to('admin/product/inventory') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-spreadsheet"></i>
+                <div class="text-truncate" data-i18n="Inventory Management">Inventory Management</div>
+            </a>
+        </li> --}}
+        <!--  <li class="menu-item">
+            <a href="{{ URL::to('admin/invoice/list') }}" class="menu-link">
+                <i class='menu-icon bx bx-receipt'></i>
+                <div class="text-truncate" data-i18n="Invoice">Invoice</div>
+            </a>
+        </li> -->
+        @if ($role->coupons == 1)
+            <li class="menu-item">
+                <a href="{{ URL::to('admin/discount/list') }}" class="menu-link">
+                    <i class='menu-icon bx bxs-shopping-bags'></i>
+                    <div class="text-truncate" data-i18n="Coupon">Coupon</div>
+                </a>
+            </li>
+        @endif
+        @if ($role->book_appointments == 1)
+            <li class="menu-item">
+                <a href="{{ URL::to('admin/query/list') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-spreadsheet"></i>
+                    <div class="text-truncate" data-i18n="Book Appointments">Book Appointments</div>
+                </a>
+            </li>
+        @endif
+        <!-- <li class="menu-item">
+            <a href="{{ URL::to('admin/review/list') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-spreadsheet"></i>
+                <div class="text-truncate" data-i18n="Review Management">Review Management</div>
+            </a>
+        </li> -->
+        @if ($role->reports == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-food-menu"></i>
+                    <div class="text-truncate" data-i18n="Reports">Reports</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/reports/sales') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Sales Report">Sales Report</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/reports/product') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Shipping reports">Shipping reports</div>
+                        </a>
+                    </li>
+                    <!--  <li class="menu-item">
+                    <a href="{{ URL::to('admin/reports/payment') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Payment report ">Payment report</div>
+                    </a>
+                </li> -->
+
+                </ul>
+            </li>
+        @endif
+        @php /*
+        @if ($role->exihibitions == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-food-menu"></i>
+                    <div class="text-truncate" data-i18n="Exhibition">Exhibition</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/exhibition/exhibition_product_list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Inventory Management">Exhibition Product</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/exhibition/inventory') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Inventory Management">Inventory Management</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+
+                            <div class="text-truncate" data-i18n="Orders">Orders</div>
+                        </a>
+                        <ul class="menu-sub">
+                            <li class="menu-item">
+                                <a href="{{ URL::to('admin/exhibition/order_list') }}" class="menu-link">
+                                    <div class="text-truncate" data-i18n="Order List">Order List</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ URL::to('admin/exhibition/order_customtailoreds') }}" class="menu-link">
+                                    <div class="text-truncate" data-i18n="Order List">Custom Tailored List</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/exhibition/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Exhibition">Exhibition</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/exhibition/user/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n=" Exhibition User List"> Exhibition User List</div>
+                        </a>
+                    </li>
+
+                    <li class="menu-item" style="">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                            <div class="text-truncate" data-i18n="Exhibition Expense">Exhibition Expense</div>
+                        </a>
+                        <ul class="menu-sub">
+                            {{-- <li class="menu-item">
+                            <a href="{{ URL::to('admin/exhibition/model') }}" class="menu-link">
+                                <div class="text-truncate" data-i18n="Model">Model</div>
+                            </a>
+                        </li> --}}
+                            <li class="menu-item">
+                                <a href="{{ URL::to('admin/exhibition/expense/models') }}" class="menu-link">
+                                    <div class="text-truncate" data-i18n="Model">Model</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ URL::to('admin/exhibition/expense/staff') }}" class="menu-link">
+                                    <div class="text-truncate" data-i18n="Staff">Staff</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ URL::to('admin/exhibition/expense/owner') }}" class="menu-link">
+                                    <div class="text-truncate" data-i18n="Owner">Owner</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ URL::to('admin/exhibition/expense/others') }}" class="menu-link">
+                                    <div class="text-truncate" data-i18n="Others">Others</div>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/exhibition/query') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Exhibition Query">Exhibition Query </div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
+        */ @endphp
+        @if ($role->blog == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class='menu-icon bx bxs-copy-alt'></i>
+                    <div class="text-truncate" data-i18n="Banner">Blog</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/blog/list') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Banner List">Blog List</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        @endif
+        @if ($role->role_managements == 1)
+            <li class="menu-item">
+                <a href="{{ URL::to('admin/setting/roles') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-food-menu"></i>
+                    <div class="text-truncate" data-i18n="Roles management ">Roles management </div>
+                </a>
+            </li>
+        @endif
+        @if ($role->settings == 1)
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-food-menu"></i>
+                    <div class="text-truncate" data-i18n="Settings">Settings</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/setting/tax') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Admin Tax">Tax</div>
+                        </a>
+                    </li>
+                    {{-- <li class="menu-item">
+                    <a href="{{ URL::to('admin/setting/profile') }}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Admin profile">Profile</div>
+                    </a>
+                </li> --}}
+
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/setting/cms') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="CMS ">CMS</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ URL::to('admin/setting/shop-online-text') }}" class="menu-link">
+                            <div class="text-truncate" data-i18n="Shop Online Text">Shop Online Text</div>
+                        </a>
+                    </li>
+
+
+                </ul>
+            </li>
+        @endif
+
+        {{-- <li class="menu-item">
+        <a href="{{URL::to('admin/review/list')}}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-spreadsheet"></i>
+          <div class="text-truncate" data-i18n="Manage Reviews">Manage Reviews</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="{{URL::to('admin/referral/list')}}" class="menu-link">
+            <i class='menu-icon tf-icons bx bx-book-open'></i>
+          <div class="text-truncate" data-i18n="Referrals">Referrals</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="{{URL::to('admin/setting/store')}}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-cart-alt"></i>
+          <div class="text-truncate" data-i18n="Store Details">Store Details</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="{{URL::to('admin/setting/pyments')}}" class="menu-link">
+            <i class='menu-icon bx bxs-credit-card-alt'></i>
+          <div class="text-truncate" data-i18n="Payments">Payments</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="{{URL::to('admin/setting/checkout')}}" class="menu-link">
+            <i class='menu-icon bx bx-hotel'></i>
+          <div class="text-truncate" data-i18n="Checkout">Checkout</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="{{URL::to('admin/setting/shipping_and_delivery')}}" class="menu-link">
+            <i class='menu-icon bx bx-store'></i>
+          <div class="text-truncate" data-i18n="Shipping & Delivery">Shipping & Delivery</div>
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a href="{{URL::to('admin/setting/location')}}" class="menu-link">
+            <i class='menu-icon  bx bx-current-location'></i>
+          <div class="text-truncate" data-i18n="Locations">Locations</div>
+        </a>
+      </li> --}}
+
+        {{-- <li class="menu-item">
+        <a href="app-email.html" class="menu-link">
+            <i class='menu-icon bx bx-bell-plus'></i>
+          <div class="text-truncate" data-i18n="Notifications">Notifications</div>
+        </a>
+      </li> --}}
+
+
+    </ul>
+
+
+
+</aside>

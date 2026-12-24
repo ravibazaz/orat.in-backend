@@ -1,0 +1,39 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Optimized images: browsers that accept WebP get the resized copy from public/optimized/
+    # (created by "php artisan images:optimize" or on first view). Same URL, much smaller file;
+    # other browsers keep getting the original.
+    RewriteCond %{REQUEST_FILENAME} ^(.+)/(uploads?/.+\.(?:jpe?g|png|webp))$ [NC]
+    RewriteCond %1/optimized/%2.webp -f
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteRule ^(uploads?/.+\.(?:jpe?g|png|webp))$ optimized/$1.webp [NC,T=image/webp,L]
+
+    # No optimized copy yet (e.g. a new upload): the root front controller creates it on this
+    # first view (route "optimized-image"). Skipped when marked "keep original" (.none).
+    RewriteCond %{REQUEST_FILENAME} ^(.+)/(uploads?/.+\.(?:jpe?g|png|webp))$ [NC]
+    RewriteCond %1/optimized/%2.webp !-f
+    RewriteCond %{REQUEST_FILENAME} ^(.+)/(uploads?/.+\.(?:jpe?g|png|webp))$ [NC]
+    RewriteCond %1/optimized/%2.none !-f
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteRule ^uploads?/ /index.php [NC,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

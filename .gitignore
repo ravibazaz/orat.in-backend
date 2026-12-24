@@ -1,0 +1,42 @@
+/vendor/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Laravel 4 specific
+bootstrap/compiled.php
+app/storage/
+
+# Laravel 5 & Lumen specific
+
+
+# Laravel 5 & Lumen specific with changed public path
+public_html/storage
+public_html/hot
+
+storage/*.key
+
+# Environment files: secrets (DB password, APP_KEY, Razorpay, Google). Templates (*.example) stay in git.
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env_copy.example
+
+Homestead.yaml
+Homestead.json
+/.vagrant
+.phpunit.result.cache
+.idea/
+
+# Uploaded images/files (admin uploads, ~6.5 GB) – live on the server, not in git.
+# Keep the .htaccess in each folder: it stops uploaded files from running as code.
+
+#public/*
+/public/upload/
+/public/uploads/
+/public/optimized/
+# Local backups and secrets (never commit)
+.env.backup*
+*.bak-before-update
+*.sql
